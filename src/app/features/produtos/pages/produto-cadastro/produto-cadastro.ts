@@ -6,11 +6,13 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { ProdutoService } from '../../services/produto.service';
 import { Produto } from '../../models/produto';
 import { ProdutoStatus } from '../../enums/ProdutoStatus';
+import { FeedbackComponent } from '../../../../shared/components/feedback/feedback';
+import { FeedbackService } from '../../../../shared/services/feedback.service';
 
 
 @Component({
   selector: 'app-produto-cadastro',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FeedbackComponent],
   templateUrl: './produto-cadastro.html',
   styleUrl: './produto-cadastro.scss',
 })
@@ -25,6 +27,7 @@ export class ProdutoCadastro implements OnInit{
   constructor(
     private readonly formBuilder: FormBuilder,
     private readonly produtoService: ProdutoService,
+    private readonly feedbackService: FeedbackService,
     private readonly router: Router,
     private readonly activatedRoute: ActivatedRoute
   ) {}
@@ -66,7 +69,7 @@ export class ProdutoCadastro implements OnInit{
           this.formularioProduto.patchValue(produto);
         }, 
         error: () => {
-          alert('Erro ao carregar produto.');
+          this.feedbackService.erro('Erro ao carregar produto.');
         }
 
       });
@@ -96,11 +99,11 @@ export class ProdutoCadastro implements OnInit{
     cadastrarProduto(produto: Produto): void{
       this.produtoService.cadastrarProduto(produto).subscribe({
         next: () => {
-          alert('Produto cadastrado com sucesso.')
+          this.feedbackService.sucesso('Produto cadastrado com sucesso.');
           this.voltarParaListagem();
         },
         error: () => {
-          alert('erro ao cadastrar produto.');
+          this.feedbackService.erro('Erro ao cadastrar produto.');
         }
       });
     }
@@ -113,11 +116,11 @@ export class ProdutoCadastro implements OnInit{
 
     this.produtoService.atualizarProduto(this.idProduto, produto).subscribe({
       next: () => {
-        alert('Produto atualizado com sucesso.');
+        this.feedbackService.sucesso('Produto atualizado com sucesso.');
         this.voltarParaListagem();
       },
       error: () => {
-        alert('Erro ao atualizar produto.');
+        this.feedbackService.erro('Erro ao atualizar produto.');
       }
     });
     }

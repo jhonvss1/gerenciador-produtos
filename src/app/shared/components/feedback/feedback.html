@@ -1,0 +1,14 @@
+@if (feedbackService.mensagem(); as mensagem) {
+  <div
+    class="feedback"
+    [class.feedback--success]="mensagem.tipo === 'success'"
+    [class.feedback--error]="mensagem.tipo === 'error'"
+    [class.feedback--info]="mensagem.tipo === 'info'"
+  >
+    <span>{{ mensagem.texto }}</span>
+
+    <button type="button" (click)="feedbackService.limpar()">
+      Fechar
+    </button>
+  </div>
+}

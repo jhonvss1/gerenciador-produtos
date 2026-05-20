@@ -7,10 +7,12 @@ import { Produto } from '../../models/produto';
 import { ProdutoFiltros } from '../../models/produto-filtros';
 import { ProdutoStatus } from '../../enums/ProdutoStatus';
 import { ProdutoService } from '../../services/produto.service';
+import { FeedbackComponent } from '../../../../shared/components/feedback/feedback';
+import { FeedbackService } from '../../../../shared/services/feedback.service';
 
 @Component({
   selector: 'app-produto-listagem',
-  imports: [CommonModule],
+  imports: [CommonModule, FeedbackComponent],
   templateUrl: './produto-listagem.html',
   styleUrl: './produto-listagem.scss',
 })
@@ -23,6 +25,7 @@ export class ProdutoListagem implements OnInit {
 
   constructor(
     private readonly produtoService: ProdutoService,
+    private readonly feedbackService: FeedbackService,
     public readonly router: Router
   ) {}
 
@@ -45,6 +48,7 @@ export class ProdutoListagem implements OnInit {
       error: () => {
         this.produtos.set([]);
         this.mensagemErro.set('Erro ao carregar produtos.');
+        this.feedbackService.erro('Nao foi possivel carregar os produtos.');
       }
     });
   }
@@ -95,11 +99,11 @@ export class ProdutoListagem implements OnInit {
 
     this.produtoService.excluirProduto(produto.id).subscribe({
       next: () => {
-        alert('Produto excluido com sucesso');
+        this.feedbackService.sucesso('Produto excluido com sucesso.');
         this.carregarProdutos();
       },
       error: () => {
-        alert('Erro ao excluir produto.');
+        this.feedbackService.erro('Erro ao excluir produto.');
       }
     });
   }

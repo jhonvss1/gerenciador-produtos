@@ -10,10 +10,15 @@
     </button>
   </header>
 
+  <app-feedback />
+
   <div class="produto-listagem__conteudo">
     <main class="produto-listagem__principal">
       @if (carregandoProdutos()) {
-        <p>Carregando produtos...</p>
+        <div class="produto-listagem__carregando">
+          <span class="produto-listagem__spinner"></span>
+          <span>Carregando produtos...</span>
+        </div>
       }
 
       @if (!carregandoProdutos() && mensagemErro()) {
@@ -61,12 +66,24 @@
                   <td>{{ produto.status }}</td>
                   <td>{{ produto.quantidadeEstoque }}</td>
                   <td class="produto-listagem__acoes">
-                    <button type="button" (click)="editarProduto(produto)">
-                      Editar
+                    <button
+                      type="button"
+                      class="produto-listagem__botao-icone"
+                      aria-label="Editar produto"
+                      title="Editar produto"
+                      (click)="editarProduto(produto)"
+                    >
+                      <img src="/icons/editar.png" alt="" />
                     </button>
 
-                    <button type="button" class="produto-listagem__botao-excluir" (click)="excluirProduto(produto)">
-                      Excluir
+                    <button
+                      type="button"
+                      class="produto-listagem__botao-icone produto-listagem__botao-excluir"
+                      aria-label="Excluir produto"
+                      title="Excluir produto"
+                      (click)="excluirProduto(produto)"
+                    >
+                      <img src="/icons/excluir.png" alt="" />
                     </button>
                   </td>
                 </tr>

@@ -2,48 +2,40 @@
   width: 100%;
   max-width: 100%;
   min-height: 100vh;
-  padding: 24px;
+  padding: 32px 24px;
 
   &__cabecalho {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 24px;
+    margin-bottom: 26px;
 
     h1 {
       margin: 0;
+      color: var(--color-text);
+      font-size: 36px;
+      line-height: 1.12;
     }
 
     p {
-      margin: 4px 0 0;
-      color: #666;
+      margin: 6px 0 0;
+      color: var(--color-muted);
+      font-size: 16px;
     }
 
     button {
-      padding: 10px 16px;
+      padding: 12px 18px;
       border: 0;
-      border-radius: 6px;
-      background: #1976d2;
+      border-radius: 8px;
+      background: var(--color-primary);
       color: #fff;
       cursor: pointer;
+      font-weight: 700;
     }
-  }
 
-  &__vazio {
-    padding: 24px;
-    border: 1px dashed #ccc;
-    border-radius: 8px;
-    text-align: center;
-
-    button {
-      margin-top: 12px;
-      padding: 10px 16px;
-      border: 0;
-      border-radius: 6px;
-      background: #1976d2;
-      color: #fff;
-      cursor: pointer;
+    button:hover {
+      background: var(--color-primary-dark);
     }
   }
 
@@ -63,13 +55,15 @@
     position: sticky;
     top: 24px;
     min-width: 0;
-    padding: 16px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background: #fff;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
 
     h2 {
       margin: 0 0 16px;
+      color: var(--color-text);
       font-size: 20px;
     }
   }
@@ -81,6 +75,7 @@
     margin-bottom: 14px;
 
     label {
+      color: var(--color-text);
       font-weight: 600;
     }
 
@@ -88,10 +83,19 @@
     select {
       width: 100%;
       min-width: 0;
-      height: 38px;
+      height: 40px;
       padding: 0 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      background: #fbfdfc;
+      color: var(--color-text);
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.14);
     }
   }
 
@@ -102,36 +106,79 @@
 
     button {
       flex: 1;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border: 0;
-      border-radius: 6px;
-      background: #1976d2;
+      border-radius: 8px;
+      background: var(--color-primary);
       color: #fff;
       cursor: pointer;
+      font-weight: 700;
+    }
+
+    button:hover {
+      background: var(--color-primary-dark);
     }
   }
 
   &__botao-secundario {
-    background: #eeeeee !important;
-    color: #111 !important;
+    border: 1px solid var(--color-border) !important;
+    background: var(--color-surface) !important;
+    color: var(--color-text) !important;
   }
 
+  &__carregando {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    color: var(--color-muted);
+  }
+
+  &__spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: produto-listagem-girar 0.8s linear infinite;
+  }
+
+  &__vazio,
   &__erro {
-    padding: 24px;
-    border: 1px solid #ffcdd2;
-    border-radius: 8px;
-    background: #ffebee;
-    color: #b71c1c;
+    padding: 28px;
+    border-radius: 12px;
+    background: var(--color-surface);
     text-align: center;
+    box-shadow: var(--shadow-soft);
 
     button {
       margin-top: 12px;
-      padding: 10px 16px;
+      padding: 11px 16px;
       border: 0;
-      border-radius: 6px;
-      background: #c62828;
+      border-radius: 8px;
       color: #fff;
       cursor: pointer;
+      font-weight: 700;
+    }
+  }
+
+  &__vazio {
+    border: 1px dashed var(--color-border);
+
+    button {
+      background: var(--color-primary);
+    }
+  }
+
+  &__erro {
+    border: 1px solid #ffcdd2;
+    color: #b71c1c;
+
+    button {
+      background: var(--color-danger);
     }
   }
 
@@ -139,29 +186,39 @@
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
   }
 
   &__tabela {
     width: 100%;
     min-width: 760px;
     border-collapse: collapse;
-    background: #fff;
+    background: var(--color-surface);
 
     th,
     td {
-      padding: 12px;
-      border-bottom: 1px solid #ddd;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--color-border);
+      color: var(--color-text);
       text-align: left;
     }
 
     th {
-      background: #f5f5f5;
+      background: var(--color-primary-soft);
+      color: var(--color-primary-dark);
       font-weight: 600;
+    }
+
+    tbody tr:hover {
+      background: #fbfdfc;
     }
   }
 
   &__acoes-coluna {
-    width: 160px;
+    width: 96px;
   }
 
   &__acoes {
@@ -170,17 +227,40 @@
     gap: 8px;
 
     button {
-      padding: 8px 12px;
+      padding: 8px;
       border: 0;
-      border-radius: 6px;
-      background: #eeeeee;
+      border-radius: 8px;
+      background: var(--color-primary-soft);
       cursor: pointer;
     }
   }
 
+  &__botao-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+
+    img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+  }
+
   &__botao-excluir {
-    color: #fff;
-    background: #c62828 !important;
+    background: var(--color-danger) !important;
+
+    img {
+      filter: invert(1);
+    }
+  }
+}
+
+@keyframes produto-listagem-girar {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -203,11 +283,15 @@
 
 @media (max-width: 600px) {
   .produto-listagem {
-    padding: 16px 12px;
+    padding: 24px 12px;
 
     &__cabecalho {
       align-items: stretch;
       flex-direction: column;
+
+      h1 {
+        font-size: 30px;
+      }
     }
 
     &__tabela {

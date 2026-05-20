@@ -4,10 +4,50 @@
   box-sizing: border-box;
 }
 
+:root {
+  --color-primary: #00a884;
+  --color-primary-dark: #007f67;
+  --color-primary-soft: #e6f7f2;
+  --color-text: #102033;
+  --color-muted: #657383;
+  --color-border: #d9e3e0;
+  --color-surface: #ffffff;
+  --color-background: #f7faf9;
+  --color-danger: #c62828;
+  --shadow-soft: 0 14px 34px rgba(16, 32, 51, 0.08);
+}
+
 html,
 body {
   width: 100%;
   min-height: 100%;
   margin: 0;
   overflow-x: hidden;
+}
+
+body {
+  background:
+    linear-gradient(180deg, rgba(0, 168, 132, 0.08), rgba(0, 168, 132, 0) 260px),
+    var(--color-background);
+  color: var(--color-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
 }
