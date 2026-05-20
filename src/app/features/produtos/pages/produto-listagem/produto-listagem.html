@@ -10,67 +10,136 @@
     </button>
   </header>
 
-  @if (carregandoProdutos()) {
-    <p>Carregando produtos...</p>
-  }
+  <div class="produto-listagem__conteudo">
+    <main class="produto-listagem__principal">
+      @if (carregandoProdutos()) {
+        <p>Carregando produtos...</p>
+      }
 
-  @if (!carregandoProdutos() && mensagemErro()) {
-    <div class="produto-listagem__erro">
-      <p>{{ mensagemErro() }}</p>
+      @if (!carregandoProdutos() && mensagemErro()) {
+        <div class="produto-listagem__erro">
+          <p>{{ mensagemErro() }}</p>
 
-      <button type="button" (click)="carregarProdutos()">
-        Tentar novamente
-      </button>
-    </div>
-  }
+          <button type="button" (click)="carregarProdutos()">
+            Tentar novamente
+          </button>
+        </div>
+      }
 
-  @if (!carregandoProdutos() && !mensagemErro() && produtos().length === 0) {
-    <div class="produto-listagem__vazio">
-      <p>Nenhum produto cadastrado.</p>
+      @if (!carregandoProdutos() && !mensagemErro() && produtos().length === 0) {
+        <div class="produto-listagem__vazio">
+          <p>Nenhum produto encontrado.</p>
 
-      <button type="button" (click)="novoProduto()">
-        Cadastrar primeiro produto
-      </button>
-    </div>
-  }
+          <button type="button" (click)="novoProduto()">
+            Cadastrar produto
+          </button>
+        </div>
+      }
 
-  @if (!carregandoProdutos() && !mensagemErro() && produtos().length > 0) {
-    <div class="produto-listagem__tabela-container">
-      <table class="produto-listagem__tabela">
-        <thead>
-          <tr>
-            <th>Nome</th>
-            <th>Marca</th>
-            <th>Categoria</th>
-            <th>Preço</th>
-            <th>Status</th>
-            <th>Estoque</th>
-            <th class="produto-listagem__acoes-coluna">Ações</th>
-          </tr>
-        </thead>
+      @if (!carregandoProdutos() && !mensagemErro() && produtos().length > 0) {
+        <div class="produto-listagem__tabela-container">
+          <table class="produto-listagem__tabela">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Marca</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Status</th>
+                <th>Estoque</th>
+                <th class="produto-listagem__acoes-coluna">Ações</th>
+              </tr>
+            </thead>
 
-        <tbody>
-          @for (produto of produtos(); track produto.id) {
-            <tr>
-              <td>{{ produto.nome }}</td>
-              <td>{{ produto.marca }}</td>
-              <td>{{ produto.categoria }}</td>
-              <td>{{ produto.preco | currency:'BRL':'symbol':'1.2-2' }}</td>
-              <td>{{ produto.status }}</td>
-              <td>{{ produto.quantidadeEstoque }}</td>
-              <td class="produto-listagem__acoes">
-                <button type="button" (click)="editarProduto(produto)">
-                  Editar
-                </button>
+            <tbody>
+              @for (produto of produtos(); track produto.id) {
+                <tr>
+                  <td>{{ produto.nome }}</td>
+                  <td>{{ produto.marca }}</td>
+                  <td>{{ produto.categoria }}</td>
+                  <td>{{ produto.preco | currency:'BRL':'symbol':'1.2-2' }}</td>
+                  <td>{{ produto.status }}</td>
+                  <td>{{ produto.quantidadeEstoque }}</td>
+                  <td class="produto-listagem__acoes">
+                    <button type="button" (click)="editarProduto(produto)">
+                      Editar
+                    </button>
 
-                <button type="button" class="produto-listagem__botao-excluir" (click)="excluirProduto(produto)">
-                  Excluir
-                </button>
-              </td>
-            </tr>
+                    <button type="button" class="produto-listagem__botao-excluir" (click)="excluirProduto(produto)">
+                      Excluir
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </main>
+
+    <aside class="produto-listagem__filtros">
+      <h2>Filtros</h2>
+
+      <div class="produto-listagem__campo-filtro">
+        <label for="categoria">Categoria</label>
+        <input
+          id="categoria"
+          type="text"
+          placeholder="Ex: Smartphone"
+          #categoria
+          [value]="filtros().categoria || ''"
+        />
+      </div>
+
+      <div class="produto-listagem__campo-filtro">
+        <label for="status">Status</label>
+        <select id="status" #status [value]="filtros().status || ''">
+          <option value="">Todos</option>
+
+          @for (status of statusProduto; track status) {
+            <option [value]="status">
+              {{ status }}
+            </option>
           }
-        </tbody>
-      </table>
-    </div>
-  }
+        </select>
+      </div>
+
+      <div class="produto-listagem__campo-filtro">
+        <label for="precoMinimo">Preço minímo</label>
+        <input
+          id="precoMinimo"
+          type="number"
+          min="0"
+          placeholder="0,00"
+          #precoMinimo
+          [value]="filtros().precoMinimo ?? ''"
+        />
+      </div>
+
+      <div class="produto-listagem__campo-filtro">
+        <label for="precoMaximo">Preço máximo</label>
+        <input
+          id="precoMaximo"
+          type="number"
+          min="0"
+          placeholder="0,00"
+          #precoMaximo
+          [value]="filtros().precoMaximo ?? ''"
+        />
+      </div>
+
+      <div class="produto-listagem__filtros-acoes">
+        <button
+          type="button"
+          (click)="aplicarFiltros(categoria.value, status.value, precoMinimo.value, precoMaximo.value)"
+        >
+          Filtrar
+        </button>
+
+        <button type="button" class="produto-listagem__botao-secundario" (click)="limparFiltros()">
+          Limpar
+        </button>
+      </div>
+    </aside>
+  </div>
 </section>

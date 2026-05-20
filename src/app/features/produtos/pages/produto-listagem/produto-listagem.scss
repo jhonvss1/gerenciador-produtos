@@ -1,6 +1,7 @@
 .produto-listagem {
-  max-width: 1100px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
   padding: 24px;
 
   &__cabecalho {
@@ -46,6 +47,75 @@
     }
   }
 
+  &__conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 280px);
+    gap: 24px;
+    align-items: start;
+    min-width: 0;
+  }
+
+  &__principal {
+    min-width: 0;
+  }
+
+  &__filtros {
+    position: sticky;
+    top: 24px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 20px;
+    }
+  }
+
+  &__campo-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+
+    label {
+      font-weight: 600;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+  }
+
+  &__filtros-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    button {
+      flex: 1;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 6px;
+      background: #1976d2;
+      color: #fff;
+      cursor: pointer;
+    }
+  }
+
+  &__botao-secundario {
+    background: #eeeeee !important;
+    color: #111 !important;
+  }
+
   &__erro {
     padding: 24px;
     border: 1px solid #ffcdd2;
@@ -66,11 +136,14 @@
   }
 
   &__tabela-container {
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
   }
 
   &__tabela {
     width: 100%;
+    min-width: 760px;
     border-collapse: collapse;
     background: #fff;
 
@@ -93,6 +166,7 @@
 
   &__acoes {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 
     button {
@@ -107,5 +181,42 @@
   &__botao-excluir {
     color: #fff;
     background: #c62828 !important;
+  }
+}
+
+@media (max-width: 1100px) {
+  .produto-listagem {
+    &__conteudo {
+      grid-template-columns: 1fr;
+    }
+
+    &__filtros {
+      position: static;
+      order: -1;
+    }
+
+    &__filtros-acoes {
+      max-width: 360px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .produto-listagem {
+    padding: 16px 12px;
+
+    &__cabecalho {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    &__tabela {
+      min-width: 680px;
+
+      th,
+      td {
+        padding: 10px;
+      }
+    }
   }
 }

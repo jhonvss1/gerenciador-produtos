@@ -4,6 +4,8 @@ import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { Produto } from '../../models/produto';
+import { ProdutoFiltros } from '../../models/produto-filtros';
+import { ProdutoStatus } from '../../enums/ProdutoStatus';
 import { ProdutoService } from '../../services/produto.service';
 
 @Component({
@@ -16,6 +18,8 @@ export class ProdutoListagem implements OnInit {
   produtos = signal<Produto[]>([]);
   carregandoProdutos = signal(false);
   mensagemErro = signal('');
+  filtros = signal<ProdutoFiltros>({});
+  statusProduto = Object.values(ProdutoStatus);
 
   constructor(
     private readonly produtoService: ProdutoService,
@@ -30,7 +34,7 @@ export class ProdutoListagem implements OnInit {
     this.carregandoProdutos.set(true);
     this.mensagemErro.set('');
 
-    this.produtoService.listarProdutos().pipe(
+    this.produtoService.listarProdutos(this.filtros()).pipe(
       finalize(() => {
         this.carregandoProdutos.set(false);
       })
@@ -43,6 +47,27 @@ export class ProdutoListagem implements OnInit {
         this.mensagemErro.set('Erro ao carregar produtos.');
       }
     });
+  }
+
+  aplicarFiltros(
+    categoria: string,
+    status: string,
+    precoMinimo: string,
+    precoMaximo: string
+  ): void {
+    this.filtros.set({
+      categoria: categoria.trim() || undefined,
+      status: status || undefined,
+      precoMinimo: precoMinimo ? Number(precoMinimo) : null,
+      precoMaximo: precoMaximo ? Number(precoMaximo) : null,
+    });
+
+    this.carregarProdutos();
+  }
+
+  limparFiltros(): void {
+    this.filtros.set({});
+    this.carregarProdutos();
   }
 
   novoProduto(): void {

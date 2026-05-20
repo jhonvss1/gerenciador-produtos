@@ -15,7 +15,7 @@
       <input id="nome" type="text" formControlName="nome" placeholder="Digite o nome do produto" />
 
       @if (campoInvalido('nome')) {
-        <small>Nome é obrigatório e deve ter pelo menos 3 caracteres.</small>
+        <small>Nome e obrigatorio e deve ter pelo menos 3 caracteres.</small>
       }
     </div>
 
@@ -60,25 +60,27 @@
       <input id="quantidadeEstoque" type="number" formControlName="quantidadeEstoque" />
 
       @if (campoInvalido('quantidadeEstoque')) {
-        <small>Quantidade é obrigatória e não pode ser negativa.</small>
+        <small>Quantidade e obrigatoria e nao pode ser negativa.</small>
       }
     </div>
-
-    <div class="produto-cadastro__campo">
-      <label for="status">Status</label>
-
-      <select id="status" formControlName="status">
-        @for (status of statusProduto; track status) {
-          <option [value]="status">
-            {{ status }}
-          </option>
-        }
-      </select>
 
       @if (campoInvalido('status')) {
         <small>Status é obrigatório.</small>
       }
-    </div>
+    @if (modoEdicao) {
+      <div class="produto-cadastro__campo">
+        <label for="status">Status</label>
+
+        <select id="status" formControlName="status">
+          @for (status of statusProduto; track status) {
+            <option [value]="status">
+              {{ status }}
+            </option>
+          }
+        </select>
+
+      </div>
+    }
 
     <div class="produto-cadastro__acoes">
       <button type="button" (click)="voltarParaListagem()">
