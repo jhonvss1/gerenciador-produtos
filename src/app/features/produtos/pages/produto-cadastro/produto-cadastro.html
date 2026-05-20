@@ -1,0 +1,93 @@
+<section class="produto-cadastro">
+  <header class="produto-cadastro__cabecalho">
+    <h1>
+      {{ modoEdicao ? 'Editar produto' : 'Cadastrar produto' }}
+    </h1>
+
+    <button type="button" (click)="voltarParaListagem()">
+      Voltar
+    </button>
+  </header>
+
+  <form class="produto-cadastro__formulario" [formGroup]="formularioProduto" (ngSubmit)="salvarProduto()">
+    <div class="produto-cadastro__campo">
+      <label for="nome">Nome</label>
+      <input id="nome" type="text" formControlName="nome" placeholder="Digite o nome do produto" />
+
+      @if (campoInvalido('nome')) {
+        <small>Nome é obrigatório e deve ter pelo menos 3 caracteres.</small>
+      }
+    </div>
+
+    <div class="produto-cadastro__campo">
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" formControlName="descricao" placeholder="Digite a descrição do produto"></textarea>
+
+      @if (campoInvalido('descricao')) {
+        <small>Descrição é obrigatória e deve ter pelo menos 5 caracteres.</small>
+      }
+    </div>
+
+    <div class="produto-cadastro__campo">
+      <label for="preco">Preço</label>
+      <input id="preco" type="number" formControlName="preco" placeholder="Digite o preço" />
+
+      @if (campoInvalido('preco')) {
+        <small>Preço é obrigatório e deve ser maior que zero.</small>
+      }
+    </div>
+
+    <div class="produto-cadastro__campo">
+      <label for="marca">Marca</label>
+      <input id="marca" type="text" formControlName="marca" placeholder="Digite a marca" />
+
+      @if (campoInvalido('marca')) {
+        <small>Marca é obrigatória.</small>
+      }
+    </div>
+
+    <div class="produto-cadastro__campo">
+      <label for="categoria">Categoria</label>
+      <input id="categoria" type="text" formControlName="categoria" placeholder="Digite a categoria" />
+
+      @if (campoInvalido('categoria')) {
+        <small>Categoria é obrigatória.</small>
+      }
+    </div>
+
+    <div class="produto-cadastro__campo">
+      <label for="quantidadeEstoque">Quantidade em estoque</label>
+      <input id="quantidadeEstoque" type="number" formControlName="quantidadeEstoque" />
+
+      @if (campoInvalido('quantidadeEstoque')) {
+        <small>Quantidade é obrigatória e não pode ser negativa.</small>
+      }
+    </div>
+
+    <div class="produto-cadastro__campo">
+      <label for="status">Status</label>
+
+      <select id="status" formControlName="status">
+        @for (status of statusProduto; track status) {
+          <option [value]="status">
+            {{ status }}
+          </option>
+        }
+      </select>
+
+      @if (campoInvalido('status')) {
+        <small>Status é obrigatório.</small>
+      }
+    </div>
+
+    <div class="produto-cadastro__acoes">
+      <button type="button" (click)="voltarParaListagem()">
+        Cancelar
+      </button>
+
+      <button type="submit">
+        {{ modoEdicao ? 'Atualizar' : 'Cadastrar' }}
+      </button>
+    </div>
+  </form>
+</section>

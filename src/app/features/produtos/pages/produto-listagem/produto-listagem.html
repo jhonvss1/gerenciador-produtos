@@ -1,0 +1,76 @@
+<section class="produto-listagem">
+  <header class="produto-listagem__cabecalho">
+    <div>
+      <h1>Produtos</h1>
+      <p>Gerencie o cadastro, edição e exclusão de produtos.</p>
+    </div>
+
+    <button type="button" (click)="novoProduto()">
+      Novo produto
+    </button>
+  </header>
+
+  @if (carregandoProdutos) {
+    <p>Carregando produtos...</p>
+  }
+
+  @if (!carregandoProdutos && mensagemErro) {
+    <div class="produto-listagem__erro">
+      <p>{{ mensagemErro }}</p>
+
+      <button type="button" (click)="carregarProdutos()">
+        Tentar novamente
+      </button>
+    </div>
+  }
+
+  @if (!carregandoProdutos && !mensagemErro && produtos.length === 0) {
+    <div class="produto-listagem__vazio">
+      <p>Nenhum produto cadastrado.</p>
+
+      <button type="button" (click)="novoProduto()">
+        Cadastrar primeiro produto
+      </button>
+    </div>
+  }
+
+  @if (!carregandoProdutos && !mensagemErro && produtos.length > 0) {
+    <div class="produto-listagem__tabela-container">
+      <table class="produto-listagem__tabela">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Marca</th>
+            <th>Categoria</th>
+            <th>Preço</th>
+            <th>Status</th>
+            <th>Estoque</th>
+            <th class="produto-listagem__acoes-coluna">Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (produto of produtos; track produto.id) {
+            <tr>
+              <td>{{ produto.nome }}</td>
+              <td>{{ produto.marca }}</td>
+              <td>{{ produto.categoria }}</td>
+              <td>{{ produto.preco | currency:'BRL':'symbol':'1.2-2' }}</td>
+              <td>{{ produto.status }}</td>
+              <td>{{ produto.quantidadeEstoque }}</td>
+              <td class="produto-listagem__acoes">
+                <button type="button" (click)="editarProduto(produto)">
+                  Editar
+                </button>
+
+                <button type="button" class="produto-listagem__botao-excluir" (click)="excluirProduto(produto)">
+                  Excluir
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

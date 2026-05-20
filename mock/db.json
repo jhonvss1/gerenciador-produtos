@@ -1,0 +1,27 @@
+{
+  "produtos": [
+    {
+      "id": "1",
+      "nome": "Notebook Dell Inspiron",
+      "descricao": "Notebook para uso profissional e estudos",
+      "preco": 3500,
+      "status": "Ativo",
+      "marca": "Dell",
+      "categoria": "Informática",
+      "quantidadeEstoque": 10,
+      "dataCadastro": "2026-05-20T00:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "nome": "Mouse Logitech M170",
+      "descricao": "Mouse sem fio compacto",
+      "preco": 89.9,
+      "status": "Ativo",
+      "marca": "Logitech",
+      "categoria": "Acessórios",
+      "quantidadeEstoque": 25,
+      "dataCadastro": "2026-05-20T00:00:00.000Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
