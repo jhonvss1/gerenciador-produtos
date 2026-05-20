@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
@@ -13,9 +13,9 @@ import { ProdutoService } from '../../services/produto.service';
   styleUrl: './produto-listagem.scss',
 })
 export class ProdutoListagem implements OnInit {
-  produtos: Produto[] = [];
-  carregandoProdutos = false;
-  mensagemErro = '';
+  produtos = signal<Produto[]>([]);
+  carregandoProdutos = signal(false);
+  mensagemErro = signal('');
 
   constructor(
     private readonly produtoService: ProdutoService,
@@ -27,20 +27,20 @@ export class ProdutoListagem implements OnInit {
   }
 
   carregarProdutos(): void {
-    this.carregandoProdutos = true;
-    this.mensagemErro = '';
+    this.carregandoProdutos.set(true);
+    this.mensagemErro.set('');
 
     this.produtoService.listarProdutos().pipe(
       finalize(() => {
-        this.carregandoProdutos = false;
+        this.carregandoProdutos.set(false);
       })
     ).subscribe({
       next: (produtos) => {
-        this.produtos = produtos;
+        this.produtos.set(produtos);
       },
       error: () => {
-        this.produtos = [];
-        this.mensagemErro = 'Erro ao carregar produtos.';
+        this.produtos.set([]);
+        this.mensagemErro.set('Erro ao carregar produtos.');
       }
     });
   }

@@ -10,13 +10,13 @@
     </button>
   </header>
 
-  @if (carregandoProdutos) {
+  @if (carregandoProdutos()) {
     <p>Carregando produtos...</p>
   }
 
-  @if (!carregandoProdutos && mensagemErro) {
+  @if (!carregandoProdutos() && mensagemErro()) {
     <div class="produto-listagem__erro">
-      <p>{{ mensagemErro }}</p>
+      <p>{{ mensagemErro() }}</p>
 
       <button type="button" (click)="carregarProdutos()">
         Tentar novamente
@@ -24,7 +24,7 @@
     </div>
   }
 
-  @if (!carregandoProdutos && !mensagemErro && produtos.length === 0) {
+  @if (!carregandoProdutos() && !mensagemErro() && produtos().length === 0) {
     <div class="produto-listagem__vazio">
       <p>Nenhum produto cadastrado.</p>
 
@@ -34,7 +34,7 @@
     </div>
   }
 
-  @if (!carregandoProdutos && !mensagemErro && produtos.length > 0) {
+  @if (!carregandoProdutos() && !mensagemErro() && produtos().length > 0) {
     <div class="produto-listagem__tabela-container">
       <table class="produto-listagem__tabela">
         <thead>
@@ -50,7 +50,7 @@
         </thead>
 
         <tbody>
-          @for (produto of produtos; track produto.id) {
+          @for (produto of produtos(); track produto.id) {
             <tr>
               <td>{{ produto.nome }}</td>
               <td>{{ produto.marca }}</td>
