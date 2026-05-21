@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import { Produto } from '../models/produto';
 import { ProdutoFiltros } from '../models/produto-filtros';
+import { montarParametrosFiltrosProduto } from '../utils/produto-filtros-params';
 
 @Injectable({
   providedIn: 'root',
@@ -15,35 +16,7 @@ export class ProdutoService {
   constructor(private readonly httpClient: HttpClient){}
 
   listarProdutos(filtros?: ProdutoFiltros): Observable<Produto[]>{
-    let params: Record<string, string> = {};
-
-    if (filtros?.categoria) {
-      params = {
-        ...params,
-        categoria: filtros.categoria,
-      };
-    }
-
-    if (filtros?.status) {
-      params = {
-        ...params,
-        status: filtros.status,
-      };
-    }
-
-    if (filtros?.precoMinimo !== null && filtros?.precoMinimo !== undefined) {
-      params = {
-        ...params,
-        preco_gte: String(filtros.precoMinimo),
-      };
-    }
-
-    if (filtros?.precoMaximo !== null && filtros?.precoMaximo !== undefined) {
-      params = {
-        ...params,
-        preco_lte: String(filtros.precoMaximo),
-      };
-    }
+    const params = montarParametrosFiltrosProduto(filtros);
 
     return this.httpClient.get<Produto[]>(this.apiUrl, { params });
   }
