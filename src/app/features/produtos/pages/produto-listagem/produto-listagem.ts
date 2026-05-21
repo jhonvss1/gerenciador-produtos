@@ -48,7 +48,7 @@ export class ProdutoListagem implements OnInit {
       error: () => {
         this.produtos.set([]);
         this.mensagemErro.set('Erro ao carregar produtos.');
-        this.feedbackService.erro('Nao foi possivel carregar os produtos.');
+        this.feedbackService.erro('Não foi possivel carregar os produtos.');
       }
     });
   }
@@ -57,13 +57,15 @@ export class ProdutoListagem implements OnInit {
     categoria: string,
     status: string,
     precoMinimo: string,
-    precoMaximo: string
+    precoMaximo: string,
+    marca: string
   ): void {
     this.filtros.set({
       categoria: categoria.trim() || undefined,
       status: status || undefined,
       precoMinimo: precoMinimo ? Number(precoMinimo) : null,
       precoMaximo: precoMaximo ? Number(precoMaximo) : null,
+      marca:marca
     });
 
     this.carregarProdutos();

@@ -33,5 +33,12 @@ export function montarParametrosFiltrosProduto(
     };
   }
 
+  if(filtros?.marca){
+    params = {
+      ...params,
+      marca: filtros.marca
+    }
+  }
+
   return params;
 }

@@ -108,6 +108,18 @@
         />
       </div>
 
+
+      <div class="produto-listagem__campo-filtro">
+        <label for="marca">Marca</label>
+        <input
+          id="marca"
+          type="text"
+          placeholder="Ex: Iphone"
+          #marca
+          [value]="filtros().marca || ''"
+        />
+      </div>
+
       <div class="produto-listagem__campo-filtro">
         <label for="status">Status</label>
         <select id="status" #status [value]="filtros().status || ''">
@@ -148,7 +160,7 @@
       <div class="produto-listagem__filtros-acoes">
         <button
           type="button"
-          (click)="aplicarFiltros(categoria.value, status.value, precoMinimo.value, precoMaximo.value)"
+          (click)="aplicarFiltros(categoria.value, status.value, precoMinimo.value, precoMaximo.value, marca.value)"
         >
           Filtrar
         </button>

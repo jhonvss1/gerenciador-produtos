@@ -3,4 +3,5 @@ export interface ProdutoFiltros {
   status?: string;
   precoMinimo?: number | null;
   precoMaximo?: number | null;
+  marca?: string;
 }
